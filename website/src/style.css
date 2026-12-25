@@ -1,0 +1,315 @@
+:root {
+  --text: #000000;
+  --bg: #EAF7FF;
+  --border: #1F1976;
+  --accent1-color: #2B70C9;
+  --accent2-color: #8FC55C;
+
+  --sans: "Tilt Warp", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading: "Tilt Warp Bold", "Tilt Warp", system-ui, sans-serif;
+  --text-h: var(--text);
+  --ink-soft: #4a5a72;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@font-face {
+	font-family: "Tilt Warp";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./assets/tiltwarp.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Tilt Warp Bold";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./assets/tiltwarpbold.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Tilt Warp";
+  background:
+    radial-gradient(1100px 620px at 12% -10%, rgba(43, 112, 201, 0.16), transparent 60%),
+    radial-gradient(900px 560px at 92% 4%, rgba(143, 197, 92, 0.18), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+/* =====================================================================
+   EXPLORABLE LAYOUT
+   ===================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.explorable {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 3vw, 34px) 22px;
+}
+
+/* ------------------------------------------------------------- topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 4px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--heading);
+  font-size: 17px;
+  letter-spacing: 0.4px;
+  color: var(--border);
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(31, 25, 118, 0.12);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent1-color), var(--accent2-color));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.counter {
+  font-family: var(--heading);
+  font-size: 14px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.counter-now {
+  color: var(--border);
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  padding: 6px 0 18px;
+}
+
+.slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 3.4vw, 52px);
+  align-items: center;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.slide-copy {
+  max-width: 46ch;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--heading);
+  font-size: 12.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent1-color);
+  background: rgba(43, 112, 201, 0.1);
+  border-radius: 999px;
+  padding: 5px 13px;
+  margin: 0 0 16px;
+}
+
+.slide--supply .kicker {
+  color: #4f7d24;
+  background: rgba(143, 197, 92, 0.22);
+}
+
+.slide-title {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4.2vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -1.2px;
+  margin: 0 0 18px;
+  color: var(--border);
+}
+
+.slide--demand .slide-title {
+  color: var(--accent1-color);
+}
+.slide--supply .slide-title {
+  color: #4f7d24;
+}
+
+.slide-body {
+  font-size: 17px;
+  line-height: 1.62;
+  color: #1d2433;
+}
+.slide-body p {
+  margin: 0 0 14px;
+}
+.slide-body p:last-child {
+  margin-bottom: 0;
+}
+.slide-body strong {
+  color: var(--border);
+}
+.slide-body em {
+  font-style: italic;
+}
+
+.slide-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.btn {
+  font-family: var(--heading);
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--accent1-color);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(43, 112, 201, 0.9);
+}
+.btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -12px rgba(43, 112, 201, 0.95);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--border);
+  border-color: rgba(31, 25, 118, 0.28);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: rgba(31, 25, 118, 0.06);
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .slide {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .slide-copy {
+    max-width: none;
+  }
+  .slide-visual {
+    order: -1;
+  }
+  .stage {
+    padding-bottom: 10px;
+  }
+  .nav {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-name {
+    display: none;
+  }
+  .btn {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+}
