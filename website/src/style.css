@@ -5,6 +5,9 @@
   --accent1-color: #2B70C9;
   --accent2-color: #8FC55C;
 
+  --supply-color: #c5472b;
+  --demand-color: #2b68c9;
+
   --sans: "Tilt Warp", system-ui, -apple-system, "Segoe UI", sans-serif;
   --heading: "Tilt Warp Bold", "Tilt Warp", system-ui, sans-serif;
   --text-h: var(--text);
@@ -26,35 +29,31 @@
 }
 
 @font-face {
-	font-family: "Tilt Warp";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("./assets/tiltwarp.woff2") format("woff2");
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Tilt Warp";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/tiltwarp.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-	font-family: "Tilt Warp Bold";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("./assets/tiltwarpbold.woff2") format("woff2");
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Tilt Warp Bold";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/tiltwarpbold.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: "Tilt Warp";
-  background:
-    radial-gradient(1100px 620px at 12% -10%, rgba(43, 112, 201, 0.16), transparent 60%),
-    radial-gradient(900px 560px at 92% 4%, rgba(143, 197, 92, 0.18), transparent 62%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
 }
 
 h1 {
@@ -85,9 +84,6 @@ p {
   margin: 0;
 }
 
-/* =====================================================================
-   EXPLORABLE LAYOUT
-   ===================================================================== */
 *,
 *::before,
 *::after {
@@ -103,7 +99,6 @@ p {
   padding: 18px clamp(16px, 3vw, 34px) 22px;
 }
 
-/* ------------------------------------------------------------- topbar */
 .topbar {
   display: flex;
   align-items: center;
@@ -129,7 +124,7 @@ p {
   flex: 1;
   height: 8px;
   border-radius: 999px;
-  background: rgba(31, 25, 118, 0.12);
+  background: color-mix(in srgb, var(--border) 12%, transparent);
   overflow: hidden;
 }
 
@@ -137,7 +132,7 @@ p {
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent1-color), var(--accent2-color));
+  background: var(--accent1-color);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -186,15 +181,15 @@ p {
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--accent1-color);
-  background: rgba(43, 112, 201, 0.1);
+  background: color-mix(in srgb, var(--accent1-color) 10%, transparent);
   border-radius: 999px;
   padding: 5px 13px;
   margin: 0 0 16px;
 }
 
 .slide--supply .kicker {
-  color: #4f7d24;
-  background: rgba(143, 197, 92, 0.22);
+  color: var(--supply-color);
+  background: color-mix(in srgb, var(--supply-color) 14%, transparent);
 }
 
 .slide-title {
@@ -207,16 +202,16 @@ p {
 }
 
 .slide--demand .slide-title {
-  color: var(--accent1-color);
+  color: var(--demand-color);
 }
 .slide--supply .slide-title {
-  color: #4f7d24;
+  color: var(--supply-color);
 }
 
 .slide-body {
   font-size: 17px;
   line-height: 1.62;
-  color: #1d2433;
+  color: var(--text);
 }
 .slide-body p {
   margin: 0 0 14px;
@@ -227,15 +222,58 @@ p {
 .slide-body strong {
   color: var(--border);
 }
+.slide--demand .slide-body strong {
+  color: var(--demand-color);
+}
+.slide--supply .slide-body strong {
+  color: var(--supply-color);
+}
 .slide-body em {
   font-style: italic;
+}
+.slide-body .slide-hint {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 .slide-visual {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 14px;
   min-width: 0;
+  width: 100%;
+}
+
+.slide-illustration {
+  width: min(100%, 340px);
+  display: block;
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--border) 12%, transparent));
+}
+
+.slide-illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-card {
+  width: 100%;
+  height: clamp(240px, 34vh, 340px);
+  padding: 14px 16px 10px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 2px solid color-mix(in srgb, var(--border) 14%, transparent);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--border) 45%, transparent);
+}
+
+.chart-card canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .nav {
@@ -260,21 +298,21 @@ p {
 
 .btn--primary {
   background: var(--accent1-color);
-  color: #fff;
-  box-shadow: 0 12px 24px -12px rgba(43, 112, 201, 0.9);
+  color: var(--bg);
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent1-color) 90%, transparent);
 }
 .btn--primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 16px 28px -12px rgba(43, 112, 201, 0.95);
+  box-shadow: 0 16px 28px -12px color-mix(in srgb, var(--accent1-color) 95%, transparent);
 }
 
 .btn--ghost {
   background: transparent;
   color: var(--border);
-  border-color: rgba(31, 25, 118, 0.28);
+  border-color: color-mix(in srgb, var(--border) 28%, transparent);
 }
 .btn--ghost:hover:not(:disabled) {
-  background: rgba(31, 25, 118, 0.06);
+  background: color-mix(in srgb, var(--border) 6%, transparent);
   transform: translateY(-2px);
 }
 

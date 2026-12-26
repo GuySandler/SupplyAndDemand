@@ -22,3 +22,6 @@ nature
 gov restriction
 
 sandbox
+
+# AI disclosure:
+I used some AI to help me with some of the css and understanding how to use charts.js
