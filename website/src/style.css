@@ -261,6 +261,212 @@ p {
   display: block;
 }
 
+.factor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 420px);
+}
+
+.factor-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--heading);
+  font-size: 17px;
+  color: var(--border);
+  background: color-mix(in srgb, var(--demand-color) 8%, transparent);
+  border: 2px solid color-mix(in srgb, var(--demand-color) 18%, transparent);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.factor-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--demand-color);
+  color: var(--bg);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.slide-visual.has-controls .chart-card {
+  height: clamp(200px, 28vh, 280px);
+}
+
+.control-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--demand-color) 6%, transparent);
+  border: 2px solid color-mix(in srgb, var(--demand-color) 14%, transparent);
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--border);
+}
+
+.slider-value {
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--demand-color);
+}
+
+.slider-row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--demand-color) 20%, transparent);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--demand-color);
+  border: 3px solid var(--bg);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--border) 30%, transparent);
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--demand-color);
+  border: 3px solid var(--bg);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--border) 30%, transparent);
+  cursor: pointer;
+}
+
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.calendar-panel {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--demand-color) 6%, transparent);
+  border: 2px solid color-mix(in srgb, var(--demand-color) 14%, transparent);
+}
+
+.calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calendar-month {
+  font-family: var(--heading);
+  font-size: 15px;
+  color: var(--border);
+}
+
+.calendar-status {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-weekday {
+  font-family: var(--heading);
+  font-size: 10px;
+  color: var(--ink-soft);
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.cal-day {
+  position: relative;
+  font-family: var(--heading);
+  font-size: 12px;
+  color: var(--border);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-day:hover {
+  background: color-mix(in srgb, var(--demand-color) 12%, transparent);
+}
+
+.cal-day.is-active {
+  background: var(--demand-color);
+  color: var(--bg);
+  border-color: var(--demand-color);
+}
+
+.cal-day.is-bf {
+  border-color: var(--accent2-color);
+}
+
+.cal-day.is-bf.is-active {
+  background: var(--accent2-color);
+  color: var(--border);
+  border-color: var(--accent2-color);
+}
+
+.cal-bf {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 7px;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+  color: var(--accent2-color);
+}
+
+.cal-day.is-active .cal-bf {
+  color: var(--bg);
+}
+
+.cal-day.is-bf.is-active .cal-bf {
+  color: var(--border);
+}
+
 .chart-card {
   width: 100%;
   height: clamp(240px, 34vh, 340px);
@@ -320,6 +526,13 @@ p {
   opacity: 0.35;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.emoji {
+  display: inline-block;
+  width: 1.83em;
+  height: 1.5em;
+  vertical-align: -0.15em;
 }
 
 @media (max-width: 900px) {
