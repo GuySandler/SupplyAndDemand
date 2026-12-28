@@ -297,6 +297,15 @@ p {
   flex-shrink: 0;
 }
 
+.slide--supply .factor-list li {
+  background: color-mix(in srgb, var(--supply-color) 8%, transparent);
+  border-color: color-mix(in srgb, var(--supply-color) 18%, transparent);
+}
+
+.slide--supply .factor-num {
+  background: var(--supply-color);
+}
+
 .slide-visual.has-controls .chart-card {
   height: clamp(200px, 28vh, 280px);
 }
@@ -372,6 +381,420 @@ p {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 11px;
   color: var(--ink-soft);
+}
+
+.slide--supply .control-panel {
+  background: color-mix(in srgb, var(--supply-color) 6%, transparent);
+  border-color: color-mix(in srgb, var(--supply-color) 14%, transparent);
+}
+
+.slide--supply .slider-value {
+  color: var(--supply-color);
+}
+
+.slide--supply .slider-row input[type="range"] {
+  background: color-mix(in srgb, var(--supply-color) 20%, transparent);
+}
+
+.slide--supply .slider-row input[type="range"]::-webkit-slider-thumb {
+  background: var(--supply-color);
+}
+
+.slide--supply .slider-row input[type="range"]::-moz-range-thumb {
+  background: var(--supply-color);
+}
+
+.toggle-panel {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--supply-color) 6%, transparent);
+  border: 2px solid color-mix(in srgb, var(--supply-color) 14%, transparent);
+}
+
+.toggle-btn {
+  flex: 1;
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--border);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--supply-color) 22%, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle-btn:hover {
+  background: color-mix(in srgb, var(--supply-color) 12%, transparent);
+}
+
+.toggle-btn.is-active {
+  background: var(--supply-color);
+  border-color: var(--supply-color);
+  color: var(--bg);
+}
+
+.multi-chart {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.slide--multi {
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.slide--multi .slide-copy {
+  max-width: 64ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.slide--multi .slide-body .slide-hint {
+  text-align: center;
+}
+
+.slide--multi .multi-chart {
+  gap: 18px;
+}
+
+.slide--multi .multi-chart-item .chart-card {
+  height: clamp(220px, 30vh, 300px);
+  padding: 12px 14px 8px;
+}
+
+.slide--sandbox {
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.slide--sandbox .slide-copy {
+  max-width: 68ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.slide--sandbox .slide-body .slide-hint {
+  text-align: center;
+}
+
+.sandbox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sandbox-factors {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--border) 4%, transparent);
+  border: 2px solid color-mix(in srgb, var(--border) 12%, transparent);
+}
+
+.sandbox-factors-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sandbox-factors-title {
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--border);
+}
+
+.sandbox-reset {
+  font-family: var(--heading);
+  font-size: 12px;
+  color: var(--border);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--border) 22%, transparent);
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sandbox-reset:hover {
+  background: color-mix(in srgb, var(--border) 8%, transparent);
+}
+
+.sandbox-factor-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sandbox-factor-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sandbox-factor-group-title {
+  font-family: var(--heading);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.factor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.factor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--heading);
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--border);
+  background: var(--bg);
+  border: 2px solid color-mix(in srgb, var(--demand-color) 26%, transparent);
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.factor-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.factor-chip:active {
+  cursor: grabbing;
+}
+
+.factor-chip.is-dragging {
+  opacity: 0.45;
+}
+
+.factor-chip--supply {
+  border-color: color-mix(in srgb, var(--supply-color) 26%, transparent);
+}
+
+.factor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--demand-color);
+  flex-shrink: 0;
+}
+
+.factor-chip--supply .factor-dot {
+  background: var(--supply-color);
+}
+
+.sandbox-graphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.sandbox-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sandbox-graph-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.sandbox-graph-title {
+  font-family: var(--heading);
+  font-size: 15px;
+  color: var(--border);
+}
+
+.sandbox-graph-sub {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.sandbox-drop {
+  position: relative;
+  height: clamp(210px, 30vh, 280px);
+  padding: 10px 12px 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sandbox-drop.is-dragover {
+  border-color: var(--accent1-color);
+  background: color-mix(in srgb, var(--accent1-color) 7%, var(--bg));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent1-color) 18%, transparent);
+}
+
+.sandbox-drop-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--accent1-color);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.sandbox-drop.is-dragover .sandbox-drop-hint {
+  opacity: 1;
+}
+
+.sandbox-applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 26px;
+  align-items: center;
+}
+
+.sandbox-applied-empty {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.applied-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--heading);
+  font-size: 11px;
+  color: var(--bg);
+  background: var(--demand-color);
+  border-radius: 999px;
+  padding: 4px 6px 4px 10px;
+}
+
+.applied-chip--supply {
+  background: var(--supply-color);
+}
+
+.applied-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg) 26%, transparent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.applied-remove:hover {
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+
+.sandbox-eq {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent2-color) 12%, transparent);
+  border: 2px solid color-mix(in srgb, var(--accent2-color) 30%, transparent);
+}
+
+.eq-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--heading);
+  font-size: 12.5px;
+  color: var(--border);
+}
+
+.eq-line strong {
+  color: var(--border);
+}
+
+.eq-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent2-color);
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.eq-change {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.eq-change strong {
+  color: var(--border);
+}
+
+@media (max-width: 900px) {
+  .sandbox-graphs,
+  .sandbox-factor-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.multi-chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.multi-chart-item .chart-card {
+  height: clamp(170px, 24vh, 230px);
+  padding: 10px 10px 6px;
+  border-radius: 16px;
+}
+
+.multi-chart-label {
+  margin: 0;
+  text-align: center;
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--supply-color);
+}
+
+@media (max-width: 900px) {
+  .multi-chart {
+    grid-template-columns: 1fr;
+  }
 }
 
 .calendar-panel {
