@@ -1,6 +1,4 @@
 # Supply and Demand 101
-This is basically the material we went through in my AP Comparative Government class. 
-
 In this explorable you learn what demand is, what supply is, what shifts the graphs, and how those shifts impact prices
 
 This is based on Vite with charts.js
